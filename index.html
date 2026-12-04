@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แบบทดสอบความรู้เกี่ยวกับสำนักงานผู้ตรวจการแผ่นดิน (สผผ.)</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f2544;
+  --navy-mid:#1e3a63;
+  --gold:#b48a3e;
+  --gold-light:#f5edd8;
+  --bg:#f4f6f9;
+  --surface:#ffffff;
+  --ink:#1e293b;
+  --muted:#526071;
+  --border:#dbe2ec;
+  --ok-bg:#edf7f1;
+  --ok-bd:#2e8555;
+  --ok-tx:#175232;
+  --no-bg:#fdf0f1;
+  --no-bd:#c83e4d;
+  --no-tx:#7f1d28;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:'Sarabun',sans-serif;
+  color:var(--ink);
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(#cbd5e1 0.75px, transparent 0.75px),
+    linear-gradient(180deg,#e9eef5 0%,#f7f9fc 35%,#f4f6f9 100%);
+  background-size:24px 24px, 100% 100%;
+  line-height:1.6;
+}
+button{font:inherit;cursor:pointer}
+.app{width:min(920px,94vw);margin:auto;padding:24px 0 44px}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;
+  padding:14px 20px;margin-bottom:24px;
+  background:var(--navy);color:#fff;
+  border-radius:10px;
+  border-bottom:3px solid var(--gold);
+  box-shadow:0 6px 20px rgba(15,37,68,.12);
+}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-icon{
+  width:46px;height:46px;border-radius:8px;display:grid;place-items:center;
+  background:rgba(255,255,255,.08);border:1px solid rgba(180,138,62,.55);
+  color:var(--gold-light);font-size:22px;
+}
+.brand small{display:block;color:#cbd5e1;font-size:12.5px;letter-spacing:.2px}
+.brand strong{font-family:'Noto Serif Thai',serif;font-size:clamp(15px,2.6vw,19px);font-weight:600;letter-spacing:.2px}
+.audio-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sound-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.12);
+  color:#fff;padding:8px 13px;border-radius:6px;
+  font-size:13.5px;font-weight:500;transition:.18s;
+}
+.sound-btn:hover{background:rgba(255,255,255,.2);border-color:var(--gold)}
+.sound-btn.is-off{
+  background:rgba(15,23,42,.35);
+  border-color:rgba(255,255,255,.16);
+  color:#cbd5e1;
+}
+.sound-btn svg{width:17px;height:17px;flex:0 0 17px}
+.panel{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  box-shadow:0 8px 28px rgba(15,37,68,.06);
+}
+.start,.result{
+  text-align:center;
+  padding:clamp(28px,5vw,48px);
+  max-width:680px;
+  margin:5vh auto 0;
+  border-top:4px solid var(--navy);
+}
+.emblem{
+  width:68px;height:68px;margin:0 auto 14px;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--gold-light);border:2px solid var(--gold);
+  color:var(--navy);font-size:30px;
+}
+.tag-line{
+  display:inline-block;padding:4px 12px;margin-bottom:8px;
+  font-size:12.5px;font-weight:600;letter-spacing:.5px;
+  color:var(--navy-mid);background:#eef2f7;border:1px solid #d5dfec;border-radius:4px;
+}
+h1,h2,h3{font-family:'Noto Serif Thai',serif;color:var(--navy)}
+.hero-title{font-size:clamp(24px,4vw,34px);line-height:1.35;margin:8px 0 12px;font-weight:700}
+.lead{color:var(--muted);font-size:16px;line-height:1.75;max-width:520px;margin:0 auto 28px}
+.primary{
+  border:1px solid var(--navy);border-radius:8px;padding:12px 28px;
+  color:#fff;font-weight:600;font-size:16px;letter-spacing:.3px;
+  background:var(--navy);
+  box-shadow:0 4px 12px rgba(15,37,68,.18);transition:.18s;
+}
+.primary:hover{background:var(--navy-mid);transform:translateY(-1px)}
+.game{display:none}
+.game-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:10px;font-size:15px;
+}
+.progress-label{font-weight:600;color:var(--navy)}
+.score-pill{
+  padding:6px 14px;border-radius:6px;
+  background:var(--gold-light);border:1px solid #dfd0ad;
+  color:#6b4e16;font-weight:700;font-size:14px;
+}
+.progress{
+  height:8px;background:#e2e8f0;border-radius:4px;overflow:hidden;margin:0 0 20px;
+}
+.progress>div{
+  height:100%;width:0;
+  background:linear-gradient(90deg,var(--navy),var(--gold));
+  transition:width .35s ease;
+}
+.question-card{
+  padding:clamp(22px,4vw,34px);
+  margin-bottom:18px;
+  border-left:5px solid var(--navy);
+}
+.q-meta{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 12px;border-radius:4px;
+  background:#f1f5f9;border:1px solid var(--border);
+  color:var(--navy-mid);font-size:13.5px;font-weight:600;
+}
+.question{
+  font-family:'Noto Serif Thai',serif;
+  font-size:clamp(19px,3vw,24px);
+  line-height:1.6;margin:16px 0 2px;font-weight:600;color:var(--navy);
+}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.answer{
+  display:flex;align-items:center;gap:14px;text-align:left;
+  padding:15px 16px;border-radius:8px;
+  border:1.5px solid var(--border);background:var(--surface);color:var(--ink);
+  box-shadow:0 2px 6px rgba(15,37,68,.03);
+  transition:.15s;min-height:68px;font-size:15.5px;
+}
+.answer:hover:not(:disabled){
+  border-color:var(--navy-mid);background:#f8fafc;transform:translateY(-1px);
+}
+.letter{
+  flex:0 0 32px;height:32px;border-radius:6px;display:grid;place-items:center;
+  background:#eef2f7;border:1px solid #cbd5e1;
+  color:var(--navy);font-weight:700;font-size:14px;
+}
+.answer.correct{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok-tx)}
+.answer.correct .letter{background:var(--ok-bd);border-color:var(--ok-bd);color:#fff}
+.answer.wrong{background:var(--no-bg);border-color:var(--no-bd);color:var(--no-tx)}
+.answer.wrong .letter{background:var(--no-bd);border-color:var(--no-bd);color:#fff}
+.answer:disabled{cursor:default}
+.feedback{
+  min-height:42px;margin-top:14px;padding:10px 14px;border-radius:8px;
+  font-weight:600;font-size:15px;color:var(--navy-mid);
+  background:transparent;border:1px solid transparent;line-height:1.5;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.feedback:not(:empty){
+  background:#f8fafc;border-color:var(--border);
+}
+.replay-meme{
+  flex:0 0 auto;
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid #cbd5e1;background:#fff;color:var(--navy);
+  border-radius:6px;padding:5px 10px;font-size:13px;font-weight:600;
+  transition:.15s;
+}
+.replay-meme:hover{background:#eef2f7;border-color:var(--navy-mid)}
+.controls{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  margin-top:16px;padding-top:14px;border-top:1px solid var(--border);
+}
+.skip{
+  border:1px solid #cbd5e1;background:#fff;color:var(--muted);
+  border-radius:6px;padding:9px 16px;font-weight:600;font-size:14px;transition:.15s;
+}
+.skip:hover:not(:disabled){background:#f1f5f9;color:var(--navy);border-color:var(--navy-mid)}
+.skip:disabled{opacity:.5;cursor:default}
+.hint{font-size:13px;color:var(--muted)}
+.result-score{
+  font-family:'Noto Serif Thai',serif;
+  font-size:42px;font-weight:700;color:var(--navy);
+  margin:10px 0;padding:8px 24px;display:inline-block;
+  background:#f8fafc;border:1px solid var(--border);border-radius:8px;
+}
+.result-detail{color:var(--muted);line-height:1.8;margin:14px auto 26px;max-width:480px}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+@media(max-width:620px){
+  .answers{grid-template-columns:1fr}
+  .topbar{align-items:flex-start}
+  .feedback{flex-direction:column;align-items:flex-start}
+  .controls{align-items:stretch;flex-direction:column-reverse}
+  .skip{width:100%}
+  .hint{text-align:center}
+}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="app">
+<header class="topbar">
+ <div class="brand">
+  <div class="brand-icon">⚖️</div>
+  <div>
+   <strong>แบบทดสอบความรู้สำนักงานผู้ตรวจการแผ่นดิน</strong>
+   <small>ส่งเสริมความเข้าใจด้านบทบาท หน้าที่ และอำนาจของผู้ตรวจการแผ่นดิน (สผผ.)</small>
+  </div>
+ </div>
+ <div class="audio-controls">
+  <button class="sound-btn" id="sfxBtn" type="button" aria-pressed="true" title="เปิดหรือปิดเสียงเอฟเฟกต์">
+   <span id="sfxIcon"></span>
+   <span id="sfxLabel">เอฟเฟกต์: เปิด</span>
+  </button>
+  <button class="sound-btn" id="memeVoiceBtn" type="button" aria-pressed="true" title="เปิดหรือปิดเสียงคนพูดมีม">
+   <span id="memeVoiceIcon"></span>
+   <span id="memeVoiceLabel">เสียงมีม: เปิด</span>
+  </button>
+ </div>
+</header>
+<main>
+<section class="panel start" id="startScreen">
+ <div class="emblem">🏛️</div>
+ <div class="tag-line">แบบประเมินความรู้ภาควิชาการและองค์กร</div>
+ <h1 class="hero-title">คุณรู้จัก สผผ. ดีแค่ไหน</h1>
+ <p class="lead">แบบทดสอบวัดระดับความรู้ความเข้าใจเกี่ยวกับประวัติความเป็นมา โครงสร้าง และอำนาจหน้าที่ของสำนักงานผู้ตรวจการแผ่นดิน จำนวน <span class="total-q">15</span> ข้อ</p>
+ <button class="primary" id="startBtn" type="button">เริ่มทำแบบทดสอบ</button>
+</section>
+<section class="game" id="gameScreen">
+ <div class="game-head">
+  <div class="progress-label">ข้อที่ <span id="qNumber">1</span> จาก <span class="total-q">15</span> ข้อ</div>
+  <div class="score-pill">คะแนนสะสม: <span id="score">0</span> คะแนน</div>
+ </div>
+ <div class="progress"><div id="progressBar"></div></div>
+ <div class="panel question-card">
+  <div class="q-meta">คำถามข้อที่ <span id="qBadge">1</span></div>
+  <h2 class="question" id="questionText"></h2>
+ </div>
+ <div class="answers" id="answers"></div>
+ <div class="feedback" id="feedback" aria-live="polite"></div>
+ <div class="controls">
+  <span class="hint">เลือกคำตอบที่ถูกต้องที่สุด (รองรับปุ่มลัด A–D หรือ 1–4 และกด S เพื่อข้ามข้อ)</span>
+  <button class="skip" id="skipBtn" type="button">ข้ามคำถามข้อนี้</button>
+ </div>
+</section>
+<section class="panel result" id="resultScreen" style="display:none">
+ <div class="emblem" id="resultEmoji">📜</div>
+ <div class="tag-line">สรุปผลการประเมิน</div>
+ <h2 class="hero-title" id="resultTitle">ผลการทดสอบ</h2>
+ <div class="result-score"><span id="finalScore">0</span> / <span class="total-q">15</span></div>
+ <p class="result-detail" id="resultDetail"></p>
+ <button class="primary" id="restartBtn" type="button">ทำแบบทดสอบอีกครั้ง</button>
+</section>
+</main>
+</div>
+<script>
+const QUESTIONS = [
+            {
+                question: "ผู้ตรวจการแผ่นดิน เกิดขึ้นครั้งแรกที่ประเทศใด",
+                options: ["ไทย", "ฝรั่งเศส", "อังกฤษ", "สวีเดน"],
+                answer: 3
+            },
+            {
+                question: "สำนักงานผู้ตรวจการแผ่นดิน มีชื่อย่อว่าอะไร",
+                options: ["สตง.", "สสผ.", "สผผ.", "สปช."],
+                answer: 2
+            },
+            {
+                question: "ผู้ตรวจการแผ่นดิน มีชื่อภาษาอังกฤษว่าอะไร",
+                options: ["Ombudsman", "Attorney", "Investigator", "Judge"],
+                answer: 0
+            },
+            {
+                question: "สำนักงานผู้ตรวจการแผ่นดินได้รับการจัดตั้งขึ้นเมื่อใด",
+                options: ["12 เมษายน 2542", "12 เมษายน 2543", "12 เมษายน 2544", "12 เมษายน 2545"],
+                answer: 1
+            },
+            {
+                question: "ใครเป็นประธานผู้ตรวจการแผ่นดินคนแรกของประเทศไทย",
+                options: ["นายพูลทรัพย์ ปิยะอนันต์", "พลเอก ธีรเดช มีเพียร", "นายปราโมทย์ โชติมงคล", "นางผาณิต นิติทัณฑ์ประภาศ"],
+                answer: 1
+            },
+            {
+                question: "ใครเป็นผู้ลงนามรับสนองพระบรมราชโองการแต่งตั้งผู้ตรวจการแผ่นดิน",
+                options: ["ประธานรัฐสภา", "ประธานวุฒิสภา", "นายกรัฐมนตรี", "ประธานองคมนตรี"],
+                answer: 1
+            },
+            {
+                question: "รัฐธรรมนูญแห่งราชอาณาจักรไทย พุทธศักราช 2560 กำหนดให้ผู้ตรวจการแผ่นดิน มีวาระดำรงตำแหน่งได้กี่ปี",
+                options: ["4 ปี", "5 ปี", "7 ปี", "8 ปี"],
+                answer: 2
+            },
+            {
+                question: "บุคคลใดเคยดำรงตำแหน่งผู้ตรวจการแผ่นดิน",
+                options: ["พลเอก วิทวัส รัชตะนันทน์", "นายบวรศักดิ์ อุวรรณโณ", "นายชวน หลีกภัย", "นายมีชัย ฤชุพันธุ์"],
+                answer: 0
+            },
+            {
+                question: "สายด่วน สำนักงานผู้ตรวจการแผ่นดิน",
+                options: ["1676", "1767", "1766", "1677"],
+                answer: 0
+            },
+            {
+                question: "สำนักงานผู้ตรวจการแผ่นดิน ตั้งอยู่ที่ใด",
+                options: ["ศาลากลางจังหวัด", "ศูนย์ราชการฯ แจ้งวัฒนะ โซน C กรุงเทพมหานคร", "ศูนย์ดำรงธรรมทั่วประเทศ", "จังหวัดพิจิตร"],
+                answer: 1
+            },
+            
+          
+];
+
+const MEME_CORRECT = [
+    { text: "ฟลุคหรือเปล่าเนี่ย ยอมรับมาซะดี ๆ 😎", speech: "ฟลุคหรือเปล่าเนี่ย ยอมรับมาซะดี ๆ" },
+    { text: "โอ้โห สมองติดเทอร์โบหรือป้อนข้อมูลมาเนี่ย 🚀", speech: "โอ้โห สมองติดเทอร์โบหรือป้อนข้อมูลมาเนี่ย" },
+    { text: "เก่งเกินต้าน เดี๋ยวเลี้ยงชานมไข่มุกทิพย์ 🧋", speech: "เก่งเกินต้าน เดี๋ยวเลี้ยงชานมไข่มุกทิพย์" },
+    { text: "อ่ะ ปรบมือสิครับรออะไร 👏✨", speech: "อ่ะ ปรบมือสิครับรออะไร" },
+    { text: "ความรู้นี้ไม่ธรรมดา แอบอ่านโพยมาแน่เลย 👀", speech: "ความรู้นี้ไม่ธรรมดา แอบอ่านโพยมาแน่เลย" },
+    { text: "เฉียบคมดั่งมีดโกนขนนก แต่อันนี้ของจริง! 🗡️", speech: "เฉียบคมดั่งมีดโกนขนนก แต่อันนี้ของจริง" }
+];
+
+const MEME_WRONG = [
+    { text: "เกือบถูกแล้ว... เกือบตรงข้ามกับคำตอบเลยอะ 😅", speech: "เกือบถูกแล้ว เกือบตรงข้ามกับคำตอบเลยอะ" },
+    { text: "อุ๊ย! มือลั่นหรือสมองประมวลผลช้าไปนิดนะ 🐢", speech: "อุ๊ย มือลั่นหรือสมองประมวลผลช้าไปนิดนะ" },
+    { text: "ไม่เป็นไรนะ เดี๋ยวเรียก สผผ. มาช่วย... เอ๊ะ หรือเรียกสติก่อนดี 😂", speech: "ไม่เป็นไรนะ เดี๋ยวเรียก สอ ผอ ผอ มาช่วย เอ๊ะ หรือเรียกสติก่อนดี" },
+    { text: "ผิดอีกแล้ว งั้นขอตัวไปร้องไห้แป๊บนะ 😭", speech: "ผิดอีกแล้ว งั้นขอตัวไปร้องไห้แป๊บนะ" },
+    { text: "มั่นใจมากแม่ แต่คำตอบคืออีกทางจ้า 💅", speech: "มั่นใจมากแม่ แต่คำตอบคืออีกทางจ้า" },
+    { text: "โดนหลอกเต็ม ๆ ยอมใจความมั่นใจเลย 🤡", speech: "โดนหลอกเต็ม ๆ ยอมใจความมั่นใจเลย" }
+];
+
+const ICONS = {
+ sfxOn: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
+ sfxOff: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`,
+ voiceOn: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/><path d="M18.5 6.5a8 8 0 0 1 0 7"/></svg>`,
+ voiceOff: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" y1="2" x2="22" y2="22"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12"/><path d="M15 9.34V5a3 3 0 0 0-5.94-.6"/><path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"/><line x1="12" y1="19" x2="12" y2="22"/></svg>`
+};
+
+let index=0, score=0, skipped=0, locked=false, sfxMuted=false, memeVoiceMuted=false, audio=null, nextTimer=null;
+const $=id=>document.getElementById(id);
+const letters=['A','B','C','D'];
+document.querySelectorAll('.total-q').forEach(el=>{el.textContent=QUESTIONS.length});
+
+function syncAudioButtons(){
+ const sfxBtn=$('sfxBtn');
+ sfxBtn.classList.toggle('is-off', sfxMuted);
+ sfxBtn.setAttribute('aria-pressed', String(!sfxMuted));
+ $('sfxIcon').innerHTML=sfxMuted?ICONS.sfxOff:ICONS.sfxOn;
+ $('sfxLabel').textContent=sfxMuted?'เอฟเฟกต์: ปิด':'เอฟเฟกต์: เปิด';
+
+ const voiceBtn=$('memeVoiceBtn');
+ voiceBtn.classList.toggle('is-off', memeVoiceMuted);
+ voiceBtn.setAttribute('aria-pressed', String(!memeVoiceMuted));
+ $('memeVoiceIcon').innerHTML=memeVoiceMuted?ICONS.voiceOff:ICONS.voiceOn;
+ $('memeVoiceLabel').textContent=memeVoiceMuted?'เสียงมีม: ปิด':'เสียงมีม: เปิด';
+}
+syncAudioButtons();
+
+function pickMeme(list){return list[Math.floor(Math.random()*list.length)]}
+function stopSpeech(){
+ try{
+  if('speechSynthesis' in window)window.speechSynthesis.cancel();
+ }catch(e){}
+}
+function speakMeme(text, pitch=1.08, rate=1.05, force=false){
+ if((memeVoiceMuted&&!force)||!('speechSynthesis' in window))return;
+ try{
+  window.speechSynthesis.cancel();
+  const utter=new SpeechSynthesisUtterance(text);
+  utter.lang='th-TH';
+  utter.pitch=pitch;
+  utter.rate=rate;
+  const voices=window.speechSynthesis.getVoices();
+  const thVoice=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('th'));
+  if(thVoice)utter.voice=thVoice;
+  window.speechSynthesis.speak(utter);
+ }catch(e){}
+}
+function setFeedback(message, speechText='', pitch=1.08, rate=1.05){
+ const fb=$('feedback');
+ fb.innerHTML='';
+ if(!message)return;
+ const span=document.createElement('span');
+ span.textContent=message;
+ fb.appendChild(span);
+ if(speechText){
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.className='replay-meme';
+  btn.textContent='🗣️ ฟังมีม';
+  btn.onclick=()=>speakMeme(speechText,pitch,rate,true);
+  fb.appendChild(btn);
+ }
+}
+if('speechSynthesis' in window&&window.speechSynthesis.onvoiceschanged!==undefined){
+ window.speechSynthesis.onvoiceschanged=()=>{window.speechSynthesis.getVoices()};
+}
+function sound(type){
+ if(sfxMuted)return;
+ try{
+  audio ||= new (window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==='suspended')audio.resume();
+  const now=audio.currentTime;
+  const notes=type==='correct'?[523,659,784,1047]:type==='win'?[523,659,784,1047,1318]:[220,180];
+  notes.forEach((freq,i)=>{const osc=audio.createOscillator(),gain=audio.createGain();osc.type='triangle';osc.frequency.setValueAtTime(freq,now+i*.09);gain.gain.setValueAtTime(.06,now+i*.09);gain.gain.exponentialRampToValueAtTime(.001,now+i*.09+.14);osc.connect(gain);gain.connect(audio.destination);osc.start(now+i*.09);osc.stop(now+i*.09+.15)});
+ }catch(e){}
+}
+$('sfxBtn').onclick=()=>{
+ sfxMuted=!sfxMuted;
+ syncAudioButtons();
+ if(!sfxMuted)sound('correct');
+};
+$('memeVoiceBtn').onclick=()=>{
+ memeVoiceMuted=!memeVoiceMuted;
+ syncAudioButtons();
+ if(memeVoiceMuted){
+  stopSpeech();
+ }else{
+  speakMeme('เปิดเสียงพูดมีมแล้วครับ',1.1,1.06,true);
+ }
+};
+function startGame(){
+ clearTimeout(nextTimer);stopSpeech();
+ index=0;score=0;skipped=0;locked=false;
+ $('startScreen').style.display='none';$('resultScreen').style.display='none';$('gameScreen').style.display='block';
+ renderQuestion();
+}
+function renderQuestion(){
+ locked=false;
+ const q=QUESTIONS[index];
+ $('qNumber').textContent=index+1;$('qBadge').textContent=index+1;
+ $('score').textContent=score;$('progressBar').style.width=(index/QUESTIONS.length*100)+'%';
+ $('questionText').textContent=q.question;setFeedback('');
+ const area=$('answers');area.innerHTML='';
+ q.options.forEach((option,i)=>{
+  const btn=document.createElement('button');btn.className='answer';btn.type='button';
+  const letter=document.createElement('span');letter.className='letter';letter.textContent=letters[i]||(i+1);
+  const label=document.createElement('span');label.textContent=option;
+  btn.append(letter,label);btn.onclick=()=>choose(i,btn);area.appendChild(btn);
+ });
+ $('skipBtn').disabled=false;
+}
+function choose(choice,button){
+ if(locked)return;locked=true;
+ const q=QUESTIONS[index], buttons=[...$('answers').children];
+ buttons.forEach(b=>b.disabled=true);
+ if(choice===q.answer){
+  const meme=pickMeme(MEME_CORRECT);
+  score++;button.classList.add('correct');
+  setFeedback('ถูกต้อง — '+meme.text, meme.speech, 1.15, 1.06);
+  sound('correct');celebrate(40);
+  setTimeout(()=>speakMeme(meme.speech,1.15,1.06),160);
+ }else{
+  const meme=pickMeme(MEME_WRONG);
+  button.classList.add('wrong');buttons[q.answer].classList.add('correct');
+  const ansLetter=letters[q.answer]||(q.answer+1);
+  setFeedback('คำตอบที่ถูกต้องคือข้อ '+ansLetter+' — '+meme.text, meme.speech, 0.92, 1.02);
+  sound('wrong');
+  setTimeout(()=>speakMeme(meme.speech,0.92,1.02),160);
+ }
+ $('score').textContent=score;$('skipBtn').disabled=true;
+ nextTimer=setTimeout(nextQuestion,2200);
+}
+function skipQuestion(){
+ if(locked)return;
+ locked=true;skipped++;sound('wrong');
+ const skipSpeech='กดหนีงั้นสิ ยอมให้ข้ามข้อนี้ไปก่อนก็ได้';
+ setFeedback('กดหนีงั้นสิ ยอมให้ข้ามข้อนี้ไปก่อนก็ได้ ⏩', skipSpeech, 1.05, 1.08);
+ speakMeme(skipSpeech,1.05,1.08);
+ [...$('answers').children].forEach(b=>b.disabled=true);
+ $('skipBtn').disabled=true;
+ nextTimer=setTimeout(nextQuestion,1100);
+}
+function nextQuestion(){
+ index++;
+ if(index>=QUESTIONS.length){finishGame();return}
+ renderQuestion();
+}
+function finishGame(){
+ const total=QUESTIONS.length;
+ $('gameScreen').style.display='none';$('resultScreen').style.display='block';
+ $('finalScore').textContent=score;
+ $('progressBar').style.width='100%';
+ $('resultEmoji').textContent=score>=12?'🏆':score>=8?'📜':'📘';
+ $('resultTitle').textContent=score===total?'ยอดเยี่ยม! รอบรู้เรื่อง สผผ. อย่างแท้จริง':score>=10?'ผ่านเกณฑ์ระดับดีมาก':'ขอบคุณที่เข้าร่วมแบบทดสอบ';
+ $('resultDetail').textContent=`ผลคะแนนของคุณคือ ${score} คะแนน (ข้าม ${skipped} ข้อ) จากคำถามทั้งหมด ${total} ข้อ ${score>=12?'แสดงถึงความรู้ความเข้าใจในบทบาทของสำนักงานผู้ตรวจการแผ่นดินเป็นอย่างดี':'สามารถทำแบบทดสอบซ้ำเพื่อทบทวนความรู้เพิ่มเติมได้'}`;
+ sound('win');celebrate(120);
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'){
+  if($('startScreen').style.display!=='none'){startGame();return}
+  if($('resultScreen').style.display!=='none'){startGame();return}
+ }
+ if($('gameScreen').style.display==='block'&&!locked){
+  const k=e.key.toUpperCase();
+  const numMap={'1':0,'2':1,'3':2,'4':3};
+  const letterIdx=letters.indexOf(k);
+  const idx=letterIdx!==-1?letterIdx:numMap[k];
+  const buttons=[...$('answers').children];
+  if(idx!==undefined&&buttons[idx]){choose(idx,buttons[idx]);return}
+  if(k==='S'){skipQuestion()}
+ }
+});
+$('startBtn').onclick=startGame;$('restartBtn').onclick=startGame;$('skipBtn').onclick=skipQuestion;
+const canvas=$('confetti'),ctx=canvas.getContext('2d');let pieces=[],raf=null;
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+addEventListener('resize',resize);resize();
+function celebrate(count){
+ const colors=['#0f2544','#1e3a63','#b48a3e','#d4af37','#2e8555','#64748b'];
+ for(let i=0;i<count;i++)pieces.push({x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight*.4,vx:(Math.random()-.5)*4,vy:2+Math.random()*4,size:4+Math.random()*6,rot:Math.random()*6,color:colors[Math.floor(Math.random()*colors.length)],life:130});
+ if(!raf)drawConfetti();
+}
+function drawConfetti(){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ pieces=pieces.filter(p=>p.life-->0&&p.y<innerHeight+20);
+ pieces.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.rot+=.08;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.color;ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*.65);ctx.restore()});
+ if(pieces.length)raf=requestAnimationFrame(drawConfetti);else{cancelAnimationFrame(raf);raf=null;ctx.clearRect(0,0,innerWidth,innerHeight)}
+}
+</script>
+</body>
+</html>
